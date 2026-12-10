@@ -1,33 +1,37 @@
-# 别BB（no-bs-brief）
+# No-BS Brief (别BB)
 
-一个规定 AI Agent 怎么向你请示、汇报、提异议的 Skill：让你只看一条消息，不翻聊天记录，就能批、改或驳。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-## 问题
+A skill that tells AI agents how to ask you for decisions, report results, and raise objections, so you can approve, amend, or reject after reading a single message, without scrolling back through the chat.
 
-同时让 Agent 推进好几件事时，切回来常常不记得上下文。Agent 的消息又常有这些毛病：
+<sub><em>Bié BB</em> (别BB) is Chinese internet slang for "cut the crap" — roughly "no BS".</sub>
 
-1. 结论埋在一大段过程后面。
-2. 只抛问题不给推荐，你还得自己补功课。
-3. 一条消息里问好几件事，你回复时说不清在答哪个。
-4. 把没核实的说成事实，把“命令发出了”说成“做完了”。
+## The problem
 
-## 做法
+When agents push several threads for you at once, you often forget the context by the time you switch back. Agent messages also tend to:
 
-7 条原则，来自古代奏报、美军参谋业务（Completed Staff Work、BLUF）、航空和医疗交班等高风险领域的共同做法：
+1. Bury the conclusion under a long account of the process.
+2. Ask a question without a recommendation, leaving you to do the homework.
+3. Ask several things in one message, so your reply is ambiguous.
+4. Present unverified claims as facts, or "command sent" as "done".
 
-1. 按消息类型排顺序：请示、汇报、解释、异议、异常各有固定顺序。
-2. 请示带答案：给推荐和没选的方案，你只需批、改或驳。
-3. 一条请示只问一件事。
-4. 按后果决定问不问：能撤回的先做再告知，不可逆、花钱、超授权的才停下问。
-5. 事实和假设分开写。
-6. 写明时限和不回复时的默认动作。
-7. 异议坦率说，被略过就再说一次。
+## How it works
 
-另外规定了连续编号（方便你回复“3 改一下”）和 4 个状态符号（✅ ❌ ⚠️ ⏳），并附请示、汇报、异常等模板。
+7 principles, drawn from practices shared by high-stakes fields: imperial memorials to the throne in ancient China, US military staff work (Completed Staff Work, BLUF), and aviation and medical handoffs:
 
-同仓库还有 **展卷（unspool）**：要讨论的点太多时，一次只讲一个，你确认后再推进，长讨论会存进度文档。别BB 在信息量过大时会转用它。
+1. Order by message type: requests, reports, explanations, objections, and incidents each have a fixed order.
+2. Requests come with an answer: a recommendation plus the options not chosen, so you only approve, amend, or reject.
+3. One request asks one thing.
+4. Let consequences decide whether to ask: do reversible work first and report; stop only for irreversible, costly, or out-of-authority actions.
+5. Write facts and assumptions separately.
+6. State the deadline and the default action if you don't reply.
+7. Object candidly, and raise it again if skipped.
 
-## 安装
+It also prescribes continuous numbering (so you can reply "change 3") and only 4 status symbols (✅ ❌ ⚠️ ⏳), with templates for requests, reports, incidents, and more.
+
+This repository also includes **Unspool (展卷)**: when there are too many points to discuss, go through them one at a time and advance only after you confirm; long discussions are saved to a progress document. No-BS Brief hands off to it when a message would carry too much.
+
+## Install
 
 ```bash
 git clone https://github.com/zhaidewei/no-bs-brief.git
@@ -35,31 +39,33 @@ cd no-bs-brief
 ./scripts/install.sh both
 ```
 
-将 `both` 换成 `codex` 或 `claude` 可以只安装到一个工具。会同时安装 `no-bs-brief` 和 `unspool`；脚本不会覆盖既有安装。
+Replace `both` with `codex` or `claude` to install for one tool only. It installs both `no-bs-brief` and `unspool`, and never overwrites an existing installation.
 
-## 使用
+## Usage
 
-两个 Skill 都只在明确点名时启用。
+Both skills are enabled only when named explicitly.
 
-Claude Code：
-
-```text
-/no-bs-brief 汇报一下刚才的部署结果
-```
-
-Codex：
+Claude Code:
 
 ```text
-用 $no-bs-brief 写这条请示
+/no-bs-brief report the result of the deployment
 ```
 
-想让 Agent 每次请示、汇报都按这个写，可以在 `CLAUDE.md` 或 `AGENTS.md` 里加一句：
+Codex:
 
 ```text
-请示、汇报结果、提异议或交接前，先加载 skill `no-bs-brief`，按它写。
+Use $no-bs-brief to write this request
 ```
 
-完整规则见 [`skills/no-bs-brief/SKILL.md`](skills/no-bs-brief/SKILL.md) 和 [`skills/unspool/SKILL.md`](skills/unspool/SKILL.md)。
+To make the agent follow it for every request and report, add a line to `CLAUDE.md` or `AGENTS.md`:
+
+```text
+Before asking for a decision, reporting results, raising an objection, or handing off, load the skill `no-bs-brief` and follow it.
+```
+
+The skills are written in English and work in any language; they follow the language you use with the agent.
+
+Full rules: [`skills/no-bs-brief/SKILL.md`](skills/no-bs-brief/SKILL.md) and [`skills/unspool/SKILL.md`](skills/unspool/SKILL.md).
 
 ## License
 

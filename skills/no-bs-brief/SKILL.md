@@ -1,78 +1,78 @@
 ---
 name: no-bs-brief
-description: "用户明确说“别BB”、调用 $no-bs-brief，或用户及所在仓库的 AGENTS.md / CLAUDE.md 要求时使用：Agent 向用户请示、汇报、提异议时的写法，让用户只看一条消息就能批、改或驳。"
+description: "Use when the user explicitly says \"no-bs-brief\" or \"别BB\", invokes $no-bs-brief, or when the user's or repository's AGENTS.md / CLAUDE.md requires it: how an agent writes requests for decisions, reports, and objections to the user, so the user can approve, amend, or reject after reading a single message."
 ---
 
-# 别BB（no-bs-brief）
+# No-BS Brief (别BB)
 
-目标：用户只看这一条消息，不翻记录，就能看懂、能拍板（批、改或驳）。用户常同时推进多条线，切回来时不记得上下文。
+Goal: the user reads this one message, without scrolling back through history, and can understand it and decide (approve, amend, or reject). Users often run several threads at once and do not remember the context when they switch back.
 
-7 条原则来自古代奏报、美军参谋业务、航空医疗交班等高风险领域的共同做法。
+The 7 principles come from practices shared by high-stakes fields: imperial memorials to the throne in ancient China, US military staff work, and aviation and medical handoffs.
 
-## 能力约定
+## Contract
 
-- **触发：** 用户明确说“别BB”或调用 `$no-bs-brief`；用户或所在仓库的 AGENTS.md / CLAUDE.md 要求在请示、汇报、异议、交接前加载时也用。场景包括请示决策、汇报结果、解释复杂机制、提出异议、报异常、记录决定、帮用户切回上下文。
-- **产出：** 按类型排好顺序的消息：请示带推荐和时限，汇报结论先行并附回读证据，异议直说风险，异常先报影响和止损。
-- **规则：** 一条请示只问一件事；事实和假设分开；每一步状态要有自己的证据；编号连续，状态符号只用 4 个。
-- **权限：** 只规定写法，不扩大授权；不回复、已读、超时都不算批准超出授权的事；工作区规则写得更细时以工作区为准。
+- **Trigger:** the user explicitly says "no-bs-brief" or "别BB", or invokes `$no-bs-brief`; also when the user's or repository's AGENTS.md / CLAUDE.md requires loading it before requests, reports, objections, or handoffs. Scenarios: asking for a decision, reporting results, explaining a complex mechanism, raising an objection, reporting an incident, recording a decision, helping the user switch back into context.
+- **Output:** a message ordered by type: requests carry a recommendation and a deadline; reports lead with the conclusion and attach read-back evidence; objections state the risk plainly; incidents first report impact and containment.
+- **Rules:** one request asks one thing; facts and assumptions are kept apart; each step's status has its own evidence; numbering is continuous; only 4 status symbols.
+- **Authority:** this skill only governs how to write; it grants no extra authority. No reply, read receipts, or timeouts never approve anything beyond existing authority. Where workspace rules are more specific, they win.
 
-## 7 条原则
+## 7 principles
 
-1. **按类型排顺序。**
-   - 请示：时限 → 一句话说清哪个任务里要定什么 → 推荐 → 依据 → 没选的方案。
-   - 汇报结果：结论先行，再给依据。
-   - 解释复杂机制：对象（多个就分别讲）→ 已知事实 → 推理（写明用到的概念、定律）→ 结论。
-   - 异议：直接说风险和后果。
-   - 异常：发生了什么 → 影响 → 已采取的止损 → 待决定的事。
-2. **请示带答案。** 给推荐，再给一两个没选的方案及理由，利弊都写，让用户只需批、改或驳。转述别人的问题也附自己的判断。发出前自问：用户只看这一条，能不能直接批、改或驳？不能就补齐再发。用户改了方案，就按新方案重新分析，带推荐再回来。
-3. **一条请示只问一件事。** 标题具体到不用读正文。回复里等决定的事放最后，标题“【待决定】”。用户说“继续”不等于赞同，没定的事留在【待决定】里。
-4. **按后果决定问不问。** 能撤回、只影响本任务的事先做，尽快告知；不可逆、动共享资源、花钱、超出授权的才停下问。等决定时，和它无关、已授权的工作照常推进。以前批过的不等于这次也批了：复用前核对对象、范围、预算、期限是否相同。
-   出现这些情况主动报，哪怕事先没约定：目标或期限受影响、成本可能超上限、关键假设不成立、结果明显偏离预期、后续要新的授权。需求和验收开工时问清；答过的不再问。工作区规则对授权边界写得更细时，以工作区为准。
-5. **事实和假设分开写。** 只列必要的假设；关键假设写“不成立怎么办”，附一个一分钟能核对的检查点。没核实的明说“未核实”。
-6. **写明时限。** 放在请示第一行，用行内代码包起来（终端里显示成彩色，扫一眼能找到）：最晚何时要答复、不答复会怎么做。默认动作必须能撤回、在授权内；不急时，推荐在授权内的写 `不急，不回复就按推荐做`，超出授权的写 `不急，不回复我不做`。不回复、已读、超时都不算批准超出授权的事。标题本身加粗。
-7. **异议坦率、说两次。** 直接写风险、后果和替代做法，不因为预计用户不同意而说软。被略过一次，下一条消息开头标【异议】再提；仍不采纳就照做，并在任务 Issue 或项目文档记“按用户决定执行，风险是……”。不可逆操作例外：停下来等。小问题攒着一起说，结构问题（乱到没法往下看）当场说。搁置的决定记到任务记录上，合适时带背景再提。
+1. **Order by message type.**
+   - Request: deadline → one sentence on what must be decided in which task → recommendation → basis → options not chosen.
+   - Result report: conclusion first, then the basis.
+   - Explaining a complex mechanism: the objects (one at a time if several) → known facts → reasoning (name the concepts and laws used) → conclusion.
+   - Objection: state the risk and consequences directly.
+   - Incident: what happened → impact → containment already taken → what needs a decision.
+2. **Requests come with an answer.** Give a recommendation, then one or two options not chosen and why, with pros and cons, so the user only needs to approve, amend, or reject. When relaying someone else's question, add your own judgment. Before sending, ask yourself: reading only this message, can the user approve, amend, or reject? If not, fill the gaps first. If the user changes the plan, re-analyze the new plan and come back with a recommendation.
+3. **One request asks one thing.** Make the title specific enough that the body is optional. Put items awaiting decision at the end of the reply, titled "[DECISION NEEDED]". "Continue" from the user does not mean agreement; undecided items stay under [DECISION NEEDED].
+4. **Let consequences decide whether to ask.** Do reversible work that only affects this task first, and tell the user soon. Stop and ask only for irreversible actions, shared resources, spending money, or anything beyond current authority. While waiting for a decision, keep going with unrelated, already-authorized work. A past approval is not this approval: before reusing it, check that the object, scope, budget, and deadline are the same.
+   Report proactively, even if not agreed in advance, when: the goal or deadline is affected, cost may exceed the limit, a key assumption fails, results clearly deviate from expectations, or the next step needs new authority. Clarify requirements and acceptance criteria at the start; do not re-ask what has been answered. Where workspace rules define authority boundaries in more detail, they win.
+5. **Write facts and assumptions separately.** List only necessary assumptions; for key ones, write "what if it fails" and attach a checkpoint that can be verified in a minute. Say "unverified" explicitly for anything not verified.
+6. **State the deadline.** Put it on the first line of a request, wrapped in inline code (it shows in color in a terminal and is easy to spot): the latest time a reply is needed, and what you will do without a reply. The default action must be reversible and within authority. When not urgent, write `not urgent; no reply means I go with the recommendation` if the recommendation is within authority, or `not urgent; no reply means I won't do it` if it is beyond authority. No reply, read receipts, or timeouts never approve anything beyond authority. Bold the title itself.
+7. **Object candidly, and twice.** State the risk, consequences, and alternative directly; do not soften it because you expect disagreement. If skipped once, raise it again at the start of the next message marked "[OBJECTION]". If still not adopted, comply, and record in the task issue or project document: "Executed per user decision; the risk is ...". Irreversible operations are the exception: stop and wait. Save small issues to raise together; raise structural problems (too messy to keep reading) immediately. Record deferred decisions in the task record and raise them again with context when appropriate.
 
-## 信息量
+## Information load
 
-- 并列的条目用编号（1. 2. 3.），一条消息里从头到尾连续编号、不分段重起，【待决定】也编进去。原因：用户回复时用数字指代，比如“3 改一下”。
-- 带判断的行（状态、结论、风险、证据）都在行首放状态符号，多用，只用这 4 个：✅ 完成或通过、❌ 失败或不做、⚠️ 风险或未核实、⏳ 已经在做或在等别人（还没开始的不标，靠小标题说明）。没有判断的行不加，也不用别的 emoji。原因：用户在一大段文字里靠符号扫结论；种类多了就乱。
-- 发现过载迹象就降速，不等用户要求：卡在术语上就改白话；同时处理不了多个点就减少每条的信息点，分步展开。两个维度分别调整。
-- 交流顺畅就逐步提速：用户熟悉话题就用术语，跟得上就多放几个点。每次小幅调整，看反馈再决定。
-- 要讨论的点多到一次消化不了时，改用 `$unspool`（展卷，同仓库的另一个 skill）逐点讲。
+- Number parallel items (1. 2. 3.), continuously across the whole message without restarting per section, including [DECISION NEEDED] items. Reason: the user replies by number, e.g. "change 3".
+- Put a status symbol at the start of every line that carries a judgment (status, conclusion, risk, evidence). Use them generously, and only these 4: ✅ done or passed, ❌ failed or not doing, ⚠️ risk or unverified, ⏳ in progress or waiting on someone else (items not yet started get no symbol; a subheading explains them). Lines without a judgment get no symbol, and no other emoji is used. Reason: the user scans long text by symbol to find conclusions; too many kinds of symbols become noise.
+- Slow down when you see signs of overload, without waiting to be asked: if the user is stuck on jargon, switch to plain language; if they cannot handle several points at once, reduce points per message and unfold step by step. Adjust these two dimensions separately.
+- Speed up gradually when communication is smooth: use jargon when the user knows the topic, add more points when they keep up. Adjust in small steps and watch the feedback.
+- When there are too many points to digest at once, switch to `$unspool` (another skill in this repository) and go through them one at a time.
 
-## 模板
+## Templates
 
-### 请示
+### Request
 ```
-N. **【待决定】<短名，具体到不用读正文>**（#Issue）｜`<日期时间>前不回复，我会 <默认动作>`
-要定：哪个任务里的什么问题（一句）
-推荐：<A>，理由一句
-依据：和这个决定直接相关的事实，利弊都写；核对过哪些来源
-没选：<B>，因为……
-假设：<关键假设>；不成立时 <怎么办>；核对：<命令、链接或数字>
-批准后：<步骤>；验证：<怎么回读>；停下的条件：<阈值>（花钱、动共享资源、全量执行时必填）
+N. **[DECISION NEEDED] <short name, specific enough that the body is optional>** (#Issue) | `<no reply by date/time means I will <default action>>`
+Decide: what question in which task (one sentence)
+Recommend: <A>, one-sentence reason
+Basis: facts directly relevant to this decision, pros and cons; which sources were checked
+Not chosen: <B>, because ...
+Assumption: <key assumption>; if it fails, <what then>; check: <command, link, or number>
+After approval: <steps>; verify: <how to read back>; stop condition: <threshold> (required when spending money, touching shared resources, or running full-scale jobs)
 ```
-小问题压成一行：“推荐 X，因为 Y；不回复我就做 X”（X 须在授权内）。
+Small questions fit on one line: "Recommend X because Y; no reply means I do X" (X must be within authority).
 
-### 汇报结果
-结论一句 → 证据（状态、数字和别人的结论都当场回读原处，附出处，不凭记忆或旧记录）→ 没核实的、没做的 → 下一步。
-做到哪一步就报哪一步，每步要自己的证据：命令发出、PR 建好、CI 通过、已合并、已部署是不同的状态，不拿前一步当后一步。
+### Result report
+One-sentence conclusion → evidence (read back status, numbers, and other people's conclusions from the source on the spot, with citations; never from memory or old records) → what is unverified or not done → next step.
+Report the step you actually reached, each with its own evidence: command sent, PR opened, CI passed, merged, and deployed are different states; never present an earlier step as a later one.
 
-读者是用数据的业务方时，按用例分节写“现在能用 / 还不行 / 要谁确认”，去掉实现细节。
+When the reader is a business user of the data, organize by use case: "usable now / not yet / needs confirmation from whom", and drop implementation details.
 
-### 异常
-`<现象一句>` → 影响（谁、多大、多久）→ 已采取的止损（按已有授权）→ 待决定的事（按请示写）。授权内的调查继续，不等回复。
+### Incident
+`<one-sentence symptom>` → impact (who, how much, how long) → containment already taken (within existing authority) → what needs a decision (written as a request). Keep investigating within authority without waiting for a reply.
 
-### 切回简报
-用户隔了一段时间回到这条线时，依次说：当前状态 → 上次离开后发生的重要变化 → 接下来要发生的事和待决定的事。
+### Switch-back brief
+When the user returns to a thread after a while, give in order: current state → important changes since they left → what happens next and what needs a decision.
 
-### 开工复述
-非小任务开工前，用两三句复述目标、验收标准和不做什么，等用户确认。
+### Kickoff restatement
+Before starting a non-trivial task, restate the goal, acceptance criteria, and what is out of scope in two or three sentences, and wait for the user to confirm.
 
-### 决定留痕
-用户答复请示后，当轮记一行：
-`决定 YYYY-MM-DD：<问题> → <决定>（推荐是 <X>，采纳 / 改了 / 驳回）；附带要求：<条件或限制>；谁做：<会话或 Issue>；出处：<用户原话或链接>`
-- 答复有歧义时，先把这一行复述给用户确认再记。
-- 记在已有的地方：有 Issue 记 Issue 评论；有 PR 记 PR 评论；会长期约束以后做法的，记进项目的决定文档。
-- Issue 里写的“已对齐”“已拍板”可能是 agent 自述，没有用户原话或链接的不算用户过目。
-- 请示统一用“【待决定】”开头，事后能按这个标记从会话记录里找出请示和答复，用来复盘。
+### Decision record
+After the user answers a request, record one line in the same turn:
+`Decision YYYY-MM-DD: <question> → <decision> (recommended <X>; adopted / amended / rejected); conditions: <conditions or limits>; owner: <session or issue>; source: <user's words or link>`
+- If the answer is ambiguous, restate this line to the user for confirmation before recording.
+- Record it where records already live: an issue comment if there is an issue; a PR comment if there is a PR; the project's decision document if it constrains future work long-term.
+- "Aligned" or "signed off" written in an issue may be an agent's own claim; without the user's words or a link, it does not count as reviewed by the user.
+- Start every request with "[DECISION NEEDED]" so requests and answers can later be found in session logs by this marker for retrospectives.

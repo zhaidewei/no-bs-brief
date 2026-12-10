@@ -1,23 +1,23 @@
 ---
 name: unspool
-description: "用户明确要求‘展卷’或调用 $unspool 时使用：把内容排成清单，一次讨论一个点，确认后推进；点多时先保存进度文档。"
+description: "Use when the user explicitly asks to \"unspool\" or \"展卷\", or invokes $unspool: arrange the material into a list, discuss one point at a time, and move on only after confirmation; when there are many points, save a progress document first."
 ---
 
-# 展卷
+# Unspool (展卷)
 
-## 能力约定
+## Contract
 
-- **触发：** 用户明确调用；普通阅读、提问或评审不自动启用。
-- **产出：** 逐点讨论后的结论、未决项和可恢复的进度。
-- **规则：** 一次一个点，用户确认后推进；长讨论先落盘。
-- **权限：** 可在任务允许的位置维护进度文档；讨论结论不扩大执行授权。
+- **Trigger:** explicit invocation by the user only; ordinary reading, questions, or reviews do not enable it.
+- **Output:** conclusions from the point-by-point discussion, open items, and resumable progress.
+- **Rules:** one point at a time, advance after the user confirms; save long discussions to a file first.
+- **Authority:** may maintain a progress document where the task allows; conclusions from the discussion do not expand execution authority.
 
-## 做法
+## Steps
 
-1. 围绕用户目标整理有序清单，合并重复项，告知范围和点数。
-2. 超过 5 点或预计讨论较长时，开始前保存进度文档；已有文档就复用。记录清单、各点结论、未决问题和当前位置。
-3. 每轮只展开一个点，标明“第几 / 共几”，讲完停下。追问或异议留在当前点。
-4. 用户接受或明确说“继续”“下一个”后再推进；允许推进不等于赞同，未决项保留。用户要求跳过或调整顺序时照办。
-5. 有文档时，先更新对应条目和当前位置，再推进；按编号更新，避免重复追加。
-6. 上下文压缩后先读文档，从记录的位置继续；记录缺失或材料变化时核对受影响的点，不猜测既有结论。
-7. 全部过完后，简短汇总结论和未决项，更新进度文档。
+1. Build an ordered list around the user's goal, merge duplicates, and state the scope and the number of points.
+2. With more than 5 points, or when the discussion is expected to be long, save a progress document before starting; reuse an existing one if there is one. Record the list, each point's conclusion, open questions, and the current position.
+3. Unfold only one point per turn, labeled "N of M", and stop when done. Follow-up questions or objections stay on the current point.
+4. Advance only after the user accepts or explicitly says "continue" or "next"; permission to advance does not mean agreement, and open items are kept. Skip or reorder when the user asks.
+5. When there is a document, update the matching entry and the current position before advancing; update by number instead of appending duplicates.
+6. After context compaction, read the document first and resume from the recorded position; if records are missing or the material has changed, recheck the affected points instead of guessing earlier conclusions.
+7. When everything is covered, briefly summarize conclusions and open items, and update the progress document.

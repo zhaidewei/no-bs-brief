@@ -1,6 +1,6 @@
 interface:
-  display_name: "展卷"
-  short_description: "一次讨论一个点，确认后推进，长讨论保存进度"
-  default_prompt: "使用 $unspool 和我逐点讨论这些内容。"
+  display_name: "Unspool"
+  short_description: "Discuss one point at a time, advance on confirmation, save progress for long discussions"
+  default_prompt: "Use $unspool to go through these points with me one at a time."
 policy:
   allow_implicit_invocation: false
