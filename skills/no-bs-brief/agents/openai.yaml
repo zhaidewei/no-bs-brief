@@ -1,0 +1,6 @@
+interface:
+  display_name: "别BB"
+  short_description: "请示、汇报、异议的写法：只看一条就能拍板"
+  default_prompt: "使用 $no-bs-brief 写这条消息：按类型排顺序（请示：时限、要定什么、推荐、依据、没选的方案；汇报：结论先行再给回读证据），一条请示只问一件事，事实和假设分开，并列条目连续编号。信息点多时改用 $unspool 逐点讲。"
+policy:
+  allow_implicit_invocation: false
