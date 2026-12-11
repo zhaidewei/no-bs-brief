@@ -25,7 +25,7 @@
 6. 写明时限和不回复时的默认动作。
 7. 异议坦率说，被略过就再说一次。
 
-另外规定了连续编号（方便你回复“3 改一下”）和 4 个状态符号（✅ ❌ ⚠️ ⏳），并附请示、汇报、异常等模板。
+另外规定了连续编号（方便你回复“3 改一下”）和 4 个状态符号（✅ ❌ ⚠️ ⏳），并附请示、汇报、异常等模板。请示开头标 [DECISION NEEDED]，异议标 [OBJECTION]。
 
 同仓库还有 **展卷（unspool）**：要讨论的点太多时，一次只讲一个，你确认后再推进，长讨论会存进度文档。别BB 在信息量过大时会转用它。
 
@@ -37,11 +37,11 @@ cd no-bs-brief
 ./scripts/install.sh both
 ```
 
-将 `both` 换成 `codex` 或 `claude` 可以只安装到一个工具。会同时安装 `no-bs-brief` 和 `unspool`；脚本不会覆盖既有安装。
+将 `both` 换成 `codex` 或 `claude` 可以只安装到一个工具。会同时安装 `no-bs-brief` 和 `unspool`；脚本不会覆盖既有安装。要更新时，先删掉 skills 目录下旧的 `no-bs-brief` 和 `unspool`，拉取最新代码后重新运行。
 
 ## 使用
 
-两个 Skill 都只在明确点名时启用。可以直接说“别BB”或“展卷”。
+两个 Skill 都只在明确点名时启用：你点名，或 `CLAUDE.md` / `AGENTS.md` 里的规则点名。可以直接说“别BB”或“展卷”。（`agents/openai.yaml` 里的 `allow_implicit_invocation: false` 只对 Codex 生效；Claude Code 靠 skill 的 description 限制触发。）
 
 Claude Code：
 
@@ -61,7 +61,7 @@ Codex：
 请示、汇报结果、提异议或交接前，先加载 skill `no-bs-brief`，按它写。
 ```
 
-Skill 正文是英文，用中文对话时 Agent 照样用中文回复。
+Skill 正文是英文，用中文对话时 Agent 照样用中文回复；只有 [DECISION NEEDED]、[OBJECTION] 两个标记固定用英文，方便事后搜索。
 
 完整规则见 [`skills/no-bs-brief/SKILL.md`](skills/no-bs-brief/SKILL.md) 和 [`skills/unspool/SKILL.md`](skills/unspool/SKILL.md)。
 
