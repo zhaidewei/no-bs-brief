@@ -29,7 +29,7 @@ When agents push several threads for you at once, you often forget the context b
 
 It also prescribes continuous numbering (so you can reply "change 3") and only 4 status symbols (✅ ❌ ⚠️ ⏳), with templates for decision requests, reports, incidents, and more.
 
-This repository also includes **Unspool (展卷)**: when there are too many points to discuss, go through them one at a time and advance only after you confirm; long discussions are saved to a progress document. No-BS Brief hands off to it when a message would carry too much.
+This repository also includes **Unspool (展卷)**: when there are too many points to discuss, go through them one at a time and advance only after you confirm; long discussions are saved to a progress document. No-BS Brief suggests it when a message would carry too much.
 
 ## Install
 
@@ -41,9 +41,17 @@ cd no-bs-brief
 
 Replace `both` with `codex` or `claude` to install for one tool only. It installs both `no-bs-brief` and `unspool`, and never overwrites an existing installation. To update, remove the old `no-bs-brief` and `unspool` directories from your skills folder, pull, and run it again.
 
+### Recommended: make it stick
+
+Agents often write a report without stopping to load a skill. Add this line to `CLAUDE.md` or `AGENTS.md` (global or per repository):
+
+```text
+Before asking for a decision, reporting results, raising an objection, or handing off, load the skill `no-bs-brief` and follow it.
+```
+
 ## Usage
 
-Both skills are meant to run only when named explicitly: by you, or by an instruction in `CLAUDE.md` / `AGENTS.md`. You can also say "别BB" or "展卷". (`allow_implicit_invocation: false` in `agents/openai.yaml` only applies to Codex; in Claude Code the skill description does the gating.)
+**No-BS Brief** loads on its own when the agent is about to ask for a decision, report what it did or found, raise an objection, report an incident, or hand off. Short answers and small talk are left alone. You can also name it, or say "别BB".
 
 Claude Code:
 
@@ -57,11 +65,7 @@ Codex:
 Use $no-bs-brief to write this decision request
 ```
 
-To make the agent follow it for every decision request and report, add a line to `CLAUDE.md` or `AGENTS.md`:
-
-```text
-Before asking for a decision, reporting results, raising an objection, or handing off, load the skill `no-bs-brief` and follow it.
-```
+**Unspool** changes how the conversation runs (one point per turn), so it only starts when you name it (`/unspool`, `$unspool`, or "展卷"), or agree when No-BS Brief suggests it.
 
 The skills are written in English and work in any language: the agent replies in your language, while the markers [DECISION NEEDED] and [OBJECTION] stay in English so they remain searchable.
 
