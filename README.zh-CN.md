@@ -39,9 +39,17 @@ cd no-bs-brief
 
 将 `both` 换成 `codex` 或 `claude` 可以只安装到一个工具。会同时安装 `no-bs-brief` 和 `unspool`；脚本不会覆盖既有安装。要更新时，先删掉 skills 目录下旧的 `no-bs-brief` 和 `unspool`，拉取最新代码后重新运行。
 
+### 推荐：加一行规则
+
+Agent 常常直接动笔写汇报，想不起来加载 skill。在 `CLAUDE.md` 或 `AGENTS.md`（全局或单个仓库）里加一句：
+
+```text
+请示、汇报结果、提异议或交接前，先加载 skill `no-bs-brief`，按它写。
+```
+
 ## 使用
 
-两个 Skill 都只在明确点名时启用：你点名，或 `CLAUDE.md` / `AGENTS.md` 里的规则点名。可以直接说“别BB”或“展卷”。（`agents/openai.yaml` 里的 `allow_implicit_invocation: false` 只对 Codex 生效；Claude Code 靠 skill 的 description 限制触发。）
+**别BB** 会自己加载：Agent 要请你拍板、汇报一件较长的任务、提异议、报异常或交接的时候。一两句的答复和闲聊不管它。也可以直接点名，或说“别BB”。
 
 Claude Code：
 
@@ -55,11 +63,7 @@ Codex：
 用 $no-bs-brief 写这条请示
 ```
 
-想让 Agent 每次请示、汇报都按这个写，可以在 `CLAUDE.md` 或 `AGENTS.md` 里加一句：
-
-```text
-请示、汇报结果、提异议或交接前，先加载 skill `no-bs-brief`，按它写。
-```
+**展卷** 会改变对话方式（一轮只讲一点），所以只在你点名（`/unspool`、`$unspool`、“展卷”）或规则文件要求时启动。
 
 Skill 正文是英文，用中文对话时 Agent 照样用中文回复；只有 [DECISION NEEDED]、[OBJECTION] 两个标记固定用英文，方便事后搜索。
 
