@@ -29,7 +29,7 @@ When agents push several threads for you at once, you often forget the context b
 
 It also prescribes continuous numbering (so you can reply "change 3") and only 4 status symbols (✅ ❌ ⚠️ ⏳), with templates for decision requests, reports, incidents, and more.
 
-This repository also includes **Unspool (展卷)**: when there are too many points to discuss, go through them one at a time and advance only after you confirm; long discussions are saved to a progress document. No-BS Brief hands off to it when a message would carry too much.
+This repository also includes **Unspool (展卷)**: when there are too many points to discuss, go through them one at a time and advance only after you confirm; long discussions are saved to a progress document. No-BS Brief suggests it when a message would carry too much.
 
 ## Install
 
@@ -51,7 +51,7 @@ Before asking for a decision, reporting results, raising an objection, or handin
 
 ## Usage
 
-**No-BS Brief** loads on its own when the agent is about to ask for a decision, report on a longer task, raise an objection, report an incident, or hand off. Short answers and small talk are left alone. You can also name it, or say "别BB".
+**No-BS Brief** loads on its own when the agent is about to ask for a decision, report what it did or found, raise an objection, report an incident, or hand off. Short answers and small talk are left alone. You can also name it, or say "别BB".
 
 Claude Code:
 
@@ -65,7 +65,7 @@ Codex:
 Use $no-bs-brief to write this decision request
 ```
 
-**Unspool** changes how the conversation runs (one point per turn), so it only starts when you name it (`/unspool`, `$unspool`, or "展卷") or when an instruction file asks for it.
+**Unspool** changes how the conversation runs (one point per turn), so it only starts when you name it (`/unspool`, `$unspool`, or "展卷"), or agree when No-BS Brief suggests it.
 
 The skills are written in English and work in any language: the agent replies in your language, while the markers [DECISION NEEDED] and [OBJECTION] stay in English so they remain searchable.
 

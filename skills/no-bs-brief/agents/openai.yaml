@@ -1,4 +1,4 @@
 interface:
   display_name: "No-BS Brief"
   short_description: "How to write decision requests, reports, and objections: decide after one message"
-  default_prompt: "Use $no-bs-brief to write this message: order it by type (decision request: deadline, what to decide, recommendation, basis, options not chosen; report: conclusion first, then evidence re-checked at the source), ask one thing per decision request, keep facts and assumptions apart, and number parallel items continuously. When there are many points, switch to the unspool skill and go one at a time."
+  default_prompt: "Use $no-bs-brief to write this message: order it by type (decision request: deadline, what to decide, recommendation, basis, options not chosen; report: conclusion first, then evidence re-checked at the source), ask one thing per decision request, keep facts and assumptions apart, and number parallel items continuously. When there are many points, suggest the unspool skill and start it once the user agrees."

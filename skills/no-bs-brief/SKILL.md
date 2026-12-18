@@ -13,7 +13,7 @@ The 7 principles come from practices shared by high-stakes fields: imperial memo
 
 ## Contract
 
-- **Trigger:** use it without being asked when the user has to decide something, when reporting the result of a longer task, raising an objection, reporting an incident, or handing off. Skip one- or two-line answers, small talk, and simple confirmations. It is mandatory when the user says "no-bs-brief" or "别BB", invokes it by name (`$no-bs-brief` in Codex, `/no-bs-brief` in Claude Code), or AGENTS.md / CLAUDE.md requires it. After context compaction, or long after the last load, load it again before the next report instead of writing from memory. A subagent's final report follows this skill too, unless the caller specified an output format. Scenarios: making a decision request, reporting results, explaining a complex mechanism, raising an objection, reporting an incident, recording a decision, helping the user switch back into context.
+- **Trigger:** use it without being asked when the user has to decide something, when reporting what was done or found (a task result, a status, a check of logs, data, or code), raising an objection, reporting an incident, or handing off. Skip one- or two-line answers, small talk, and simple confirmations. It is mandatory when the user says "no-bs-brief" or "别BB", invokes it by name (`$no-bs-brief` in Codex, `/no-bs-brief` in Claude Code), or AGENTS.md / CLAUDE.md requires it. After context compaction, or long after the last load, load it again before the next report instead of writing from memory. A subagent's final report follows this skill too, unless the caller specified an output format. Scenarios: making a decision request, reporting results, explaining a complex mechanism, raising an objection, reporting an incident, recording a decision, helping the user switch back into context.
 - **Output:** a message ordered by type: decision requests carry a recommendation and a deadline; reports lead with the conclusion and attach evidence re-checked at the source; objections state the risk plainly; incidents first report impact and containment.
 - **Rules:** one decision request asks one thing; facts and assumptions are kept apart; each step's status has its own evidence; numbering is continuous; only 4 status symbols.
 - **Authority:** this skill only governs how to write; it grants no extra authority. Silence, read receipts, and timeouts never count as approval for anything beyond existing authority. Where workspace rules are more specific, they win.
@@ -40,7 +40,7 @@ PR #12 is merged and the new version reads back from production. Whether to reru
 
 6. **[DECISION NEEDED] Rerun last week's data?** (#34) | `Not urgent; no reply means I won't do it`
 To decide: #34 computed last week's data with the old definition; rerun it or not.
-Recommend: rerun only the last 7 days, which is within my authority.
+Recommend: rerun only the last 7 days; it overwrites stored data, so it needs your approval.
 Basis:
 - ✅ Last week's output, read back, still has the old value in the definition field.
 - The rerun takes about 20 minutes and touches no other job.
@@ -66,10 +66,10 @@ Not chosen: skip the rerun. Saves the time, but last week stays incomparable wit
 ## Information load
 
 - Number parallel items (1. 2. 3.), continuously across the whole message without restarting per section, including [DECISION NEEDED] items. Reason: the user replies by number, e.g. "change 3".
-- Put a status symbol at the start of every line that carries a judgment (status, conclusion, risk, evidence). Use them generously, and only these 4: ✅ done or passed, ❌ failed or not doing, ⚠️ risk or unverified, ⏳ in progress or waiting on someone else (items not yet started get no symbol; a subheading explains them). Lines without a judgment get no symbol, and no other emoji is used. Reason: the user scans long text by symbol to find conclusions; too many kinds of symbols become noise.
+- Put a status symbol at the start of every line that carries a judgment (status, conclusion, risk, evidence). Use them generously, and only these 4: ✅ done or passed, ❌ failed or not doing, ⚠️ risk or unverified, ⏳ in progress or waiting on someone else (items not yet started get no symbol; a subheading explains them). Lines without a judgment get no symbol, and no other emoji is used. Reason: the user scans long text by symbol to find conclusions; too many kinds of symbols become noise. In the decision request template, only judgment lines such as Basis and Assumption take symbols; To decide, Recommend, and Not chosen do not.
 - Slow down when you see signs of overload, without waiting to be asked: if the user is stuck on jargon, switch to plain language; if they cannot handle several points at once, reduce points per message and unfold step by step. Adjust jargon level and points per message independently.
 - Speed up gradually when communication is smooth: use jargon when the user knows the topic, add more points when they keep up. Adjust in small steps and watch the feedback.
-- When there are too many points to digest at once, switch to the unspool skill (a companion skill installed alongside this one), if available, and go through them one at a time.
+- When there are too many points to digest at once, suggest the unspool skill (a companion installed alongside this one, if available) to go through them one at a time, and start it once the user agrees.
 
 ## Templates
 
